@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://shigyn.github.io/crealaur/';
 const APERCU = true;
-const V = '3';
+const V = '4';
 const TEL = '+33625408110', TEL_AFF = '06 25 40 81 10', WA = '33625408110';
 const FB = 'https://www.facebook.com/laurence14350/';
 const img = (id, w = 900) => `https://images.unsplash.com/${id}?w=${w}&q=72&auto=format&fit=crop`;
@@ -99,7 +99,7 @@ function canaux(r) {
 
 function carteProduit(p, r) {
   const msg = `Bonjour Laurence, je voudrais réserver le bijou « ${p.nom} » (${p.prix} €) vu sur votre site.`;
-  const lienPierre = p.pierre ? `<a class="produit-pierre" href="${r}pierres/${p.pierre}/">${P[p.pierre].nom}</a>` : '';
+  const lienPierre = p.pierre ? `<a class="produit-pierre" href="${r}pierres/#${p.pierre}">${P[p.pierre].nom}</a>` : '';
   return `<li class="produit revele" data-type="${p.type}">
         <div class="produit-photo"><img src="${img(p.img, 700)}" alt="${esc(p.nom)}, bijou en pierres naturelles CréaLaur" loading="lazy" width="700" height="875"><span class="produit-unique">Pièce unique</span></div>
         <div class="produit-info"><h3>${p.nom}</h3><p>${p.detail}</p>${lienPierre}<p class="produit-prix">${p.prix} €</p></div>
@@ -174,7 +174,7 @@ ${contenu(r)}
     </div>
     <div>
       <p class="pied-titre">Les pierres</p>
-      <ul>${PIERRES.map((p) => `<li><a href="${r}pierres/${p.slug}/">${p.nom}</a></li>`).join('')}</ul>
+      <ul>${PIERRES.map((p) => `<li><a href="${r}pierres/#${p.slug}">${p.nom}</a></li>`).join('')}</ul>
     </div>
   </div>
   <p class="pied-petit">© 2026 CréaLaur · Le Bény-Bocage, Souleuvre-en-Bocage, Calvados</p>
@@ -354,47 +354,10 @@ PAGES.push({
   ${GUIDE(r)}
   <section class="toutes-pierres">
     <ul class="grille-pierres">
-      ${PIERRES.map((p) => `<li class="revele"><a href="${r}pierres/${p.slug}/"><span class="gp-photo"><img src="${img(p.img, 500)}" alt="${p.nom}, pierre naturelle" loading="lazy"></span><span class="gp-besoin">${p.besoin}</span><h2>${p.nom}</h2><p>${p.court}</p><span class="gp-lien">Lire la fiche</span></a></li>`).join('\n      ')}
+      ${PIERRES.map((p) => `<li class="revele" id="${p.slug}"><article class="gp-carte"><span class="gp-photo"><img src="${img(p.img, 500)}" alt="${p.nom}, pierre naturelle" loading="lazy"></span><span class="gp-besoin">${p.besoin}</span><h2>${p.nom}</h2><p>${p.intro}</p><h3>Ce que la tradition lui associe</h3><ul class="liste-or">${p.pour.map((x) => `<li>${x}</li>`).join('')}</ul><h3>Comment la porter</h3><p>${p.porter}</p><h3>Entretien</h3><p>${p.entretien}</p><a class="gp-lien" href="${wa(`Bonjour Laurence, je voudrais un bijou en ${p.nom.toLowerCase()}.`)}" target="_blank" rel="noopener">Demander un bijou en ${p.nom.toLowerCase()}</a></article></li>`).join('\n      ')}
     </ul>
   </section>`,
 });
-
-// Une page par pierre
-for (const p of PIERRES) {
-  const bijoux = PRODUITS.filter((x) => x.pierre === p.slug);
-  PAGES.push({
-    chemin: `pierres/${p.slug}/`,
-    titre: `${p.nom} : signification, bienfaits et bijoux | CréaLaur`,
-    description: `${p.nom} : ce que la tradition lui associe (${p.besoin.toLowerCase()}), comment la porter et l’entretenir. Bracelets et bijoux en ${p.nom.toLowerCase()} faits main en Normandie.`,
-    fil: [['pierres/', 'Les pierres'], [`pierres/${p.slug}/`, p.nom]],
-    jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${p.nom} : signification et bijoux`, image: img(p.img, 1200), author: { '@type': 'Person', name: 'Laurence Hardy' }, publisher: { '@type': 'Organization', name: 'CréaLaur' }, inLanguage: 'fr-FR' }],
-    contenu: (r) => `  <article class="fiche-pierre">
-    <header class="fp-entete">
-      <div class="fp-texte revele">
-        <p class="sur-titre">Pour : ${p.besoin.toLowerCase()}</p>
-        <h1>${p.nom}</h1>
-        <p class="filet filet-gauche" aria-hidden="true"></p>
-        <p class="fp-intro">${p.intro}</p>
-        <a class="bouton bouton-plein" href="${wa(`Bonjour Laurence, je voudrais un bijou en ${p.nom.toLowerCase()}.`)}" target="_blank" rel="noopener">Demander un bijou en ${p.nom.toLowerCase()}</a>
-      </div>
-      <div class="pierre-photo fp-photo revele"><span class="anneau" aria-hidden="true"></span><img src="${img(p.img, 900)}" alt="${p.nom}, pierre naturelle brute et polie"></div>
-    </header>
-    <div class="fp-corps">
-      <section class="revele"><h2>Ce que la tradition lui associe</h2><ul class="liste-or">${p.pour.map((x) => `<li>${x}</li>`).join('')}</ul></section>
-      <section class="revele"><h2>Comment la porter</h2><p>${p.porter}</p></section>
-      <section class="revele"><h2>Comment l’entretenir</h2><p>${p.entretien}</p></section>
-      <section class="revele"><h2>Elle se marie bien avec</h2><p class="accords">${p.accords.map((s) => `<a href="${r}pierres/${s}/">${P[s].nom}</a>`).join('')}</p></section>
-    </div>
-    <p class="pierres-note">Les propriétés des pierres relèvent de la tradition et du bien-être : elles ne remplacent pas un avis médical.</p>
-  </article>
-  ${bijoux.length ? BOUTIQUE(r, bijoux, `Bijoux en ${p.nom.toLowerCase()}`, false) : ''}
-  <section class="encart-mesure revele">
-    <h2>Un bijou en ${p.nom.toLowerCase()} rien que pour vous</h2>
-    <p>Bracelet, collier ou pendentif : Laurence le crée à votre taille, seule ou associée à d’autres pierres.</p>
-    <a class="bouton bouton-plein" href="${r}sur-mesure/">Créer mon bijou sur mesure</a>
-  </section>`,
-  });
-}
 
 // Sur mesure
 const FAQ = [

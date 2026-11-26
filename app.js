@@ -33,7 +33,7 @@
       $('[data-fiche-lien]').textContent = 'Demander un bijou en ' + p.court;
       $('[data-fiche-lien]').href = sms('Bonjour Laurence, je voudrais un bijou en ' + p.court + '. ');
       var lp = $('[data-fiche-page]');
-      if (lp) { lp.href = racine + 'pierres/' + p.slug + '/'; lp.textContent = 'Tout savoir sur ' + (/^[aeiouyœ]/i.test(p.court) ? 'l’' : 'le ') + p.court; }
+      if (lp) { lp.href = racine + 'pierres/#' + p.slug; lp.textContent = 'Tout savoir sur ' + (/^[aeiouyœ]/i.test(p.court) ? 'l’' : 'le ') + p.court; }
       $$('button', zone).forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-i') == i); });
     };
     zone.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) montrer(+b.getAttribute('data-i')); });

@@ -187,3 +187,83 @@ p { margin: 0; }
   .js .revele { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== V2 : rendu plus haut de gamme (or champagne, aubergine profonde) + animations ===== */
+:root { --or: #b8975a; --or-clair: #e3cfa2; --nuit: #24152c; }
+.hero h1 em { background: linear-gradient(100deg, var(--amethyste-2) 0%, #a7739a 45%, var(--or) 60%, var(--amethyste-2) 80%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: chatoie 9s ease-in-out infinite; }
+@keyframes chatoie { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.bouton-plein { background: var(--nuit); transition: background .3s, box-shadow .3s, color .3s; }
+.bouton-plein:hover { background: var(--amethyste); box-shadow: inset 0 0 0 1px var(--or); }
+.bouton-ligne { border-color: rgba(74,44,90,.35); }
+.bouton-ligne:hover { background: transparent; color: var(--amethyste); border-color: var(--or); }
+.sur-titre { color: var(--or); }
+.sur-titre-clair { color: var(--or-clair); }
+
+/* Filet dore qui se dessine sous les titres */
+.filet { width: 64px; height: 1px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, var(--or), transparent); transform: scaleX(0); transition: transform 1.1s .2s cubic-bezier(.2,.7,.2,1); }
+.filet-clair { margin-left: 0; background: linear-gradient(90deg, var(--or-clair), transparent); }
+.vu .filet { transform: scaleX(1); }
+.sm-texte .filet { transform: scaleX(1); }
+
+/* Reflet qui balaie le bijou du hero, et lent flottement */
+.cabochon.reflet { position: relative; animation: respire 8s ease-in-out infinite; }
+.cabochon.reflet::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.38) 48%, transparent 60%); transform: translateX(-120%); animation: reflet 7s 1.5s ease-in-out infinite; pointer-events: none; }
+@keyframes reflet { 0% { transform: translateX(-120%); } 30%, 100% { transform: translateX(120%); } }
+@keyframes respire { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.hero-pastille { animation: respire 8s 1s ease-in-out infinite; border: 1px solid rgba(184,151,90,.35); }
+
+/* Bandeau des pierres qui defile */
+.defile { display: flex; overflow: hidden; background: var(--nuit); color: var(--or-clair); padding: 18px 0; margin-bottom: clamp(48px, 7vw, 88px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.defile-piste { display: flex; align-items: center; gap: 28px; padding-right: 28px; flex: none; animation: defile 38s linear infinite; }
+.defile span { font: italic 500 clamp(1.3rem, 1.1rem + .8vw, 1.8rem)/1 var(--affiche); white-space: nowrap; }
+.defile i { font-style: normal; font-size: .7rem; color: var(--or); }
+.defile:hover .defile-piste { animation-play-state: paused; }
+@keyframes defile { to { transform: translateX(-100%); } }
+
+/* Anneau dore qui tourne autour de la pierre du guide */
+.pierre-photo { position: relative; overflow: visible; box-shadow: none; }
+.pierre-photo img { border-radius: 50%; box-shadow: 0 0 0 8px var(--carte); }
+.anneau { position: absolute; inset: -14px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 20%, var(--or) 30%, transparent 42% 70%, var(--or-clair) 80%, transparent 90%); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px)); animation: tourne 12s linear infinite; }
+@keyframes tourne { to { transform: rotate(1turn); } }
+.besoins button[aria-selected="true"] { background: var(--nuit); border-color: var(--or); }
+.pierre-fiche { background: linear-gradient(140deg, var(--quartz-2), #f3e9f1); border: 1px solid rgba(184,151,90,.25); }
+
+/* Boutique */
+.boutique { padding: clamp(64px, 9vw, 120px) var(--bord); max-width: 1320px; margin: 0 auto; }
+.filtres { display: flex; justify-content: center; gap: 6px; margin: 0 auto 40px; }
+.filtres button { font: 500 .95rem var(--texte); color: var(--gris); background: transparent; border: 0; border-bottom: 1px solid transparent; padding: 8px 14px; cursor: pointer; letter-spacing: .04em; transition: color .2s, border-color .2s; }
+.filtres button:hover { color: var(--amethyste); }
+.filtres button[aria-pressed="true"] { color: var(--amethyste); border-bottom-color: var(--or); }
+.produits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 22px; }
+.produit { display: flex; flex-direction: column; }
+.produit[hidden] { display: none; }
+.produit-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; background: var(--quartz-2); }
+.produit-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.produit:hover .produit-photo img { transform: scale(1.06); }
+.produit-unique { position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(255,253,253,.88); backdrop-filter: blur(4px); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--amethyste); }
+.produit-info { padding: 16px 2px 12px; text-align: center; }
+.produit-info h3 { font-size: 1.35rem; color: var(--encre); }
+.produit-info p { font-size: .86rem; color: var(--gris); margin-top: 4px; }
+.produit-info .produit-prix { font: 500 1.25rem/1 var(--affiche); color: var(--or); margin-top: 10px; letter-spacing: .04em; }
+.produit-reserver { margin-top: auto; display: block; text-align: center; padding: 12px; font-size: .88rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--amethyste); text-decoration: none; border: 1px solid rgba(74,44,90,.25); border-radius: 999px; background: linear-gradient(var(--nuit), var(--nuit)) no-repeat left / 0% 100%; transition: background-size .45s cubic-bezier(.2,.7,.2,1), color .3s, border-color .3s; }
+.produit-reserver:hover, .produit-reserver:focus-visible { background-size: 100% 100%; color: var(--or-clair); border-color: var(--nuit); }
+.boutique-note { text-align: center; margin-top: 32px; font-size: .82rem; color: var(--gris); font-style: italic; }
+
+/* Sur mesure : tous les moyens de contact */
+.sur-mesure { background: radial-gradient(120% 90% at 85% 10%, #5a3670 0%, var(--amethyste) 45%, var(--nuit) 100%); }
+.sm-photo img { box-shadow: 0 0 0 1px rgba(227,207,162,.35), 0 40px 70px -40px rgba(0,0,0,.6); }
+.sm-intro { color: var(--or-clair); font-size: .95rem; margin-bottom: 14px; }
+.canaux { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+.canaux a { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; height: 100%; padding: 14px; border-radius: 14px; text-decoration: none; color: #fff; border: 1px solid rgba(227,207,162,.25); background: rgba(255,255,255,.04); transition: background .3s, border-color .3s, transform .3s; }
+.canaux a:hover { background: rgba(255,255,255,.1); border-color: var(--or-clair); transform: translateY(-2px); }
+.canal-ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(227,207,162,.15); margin-bottom: 8px; }
+.canal-ico svg { width: 18px; height: 18px; fill: var(--or-clair); color: var(--or-clair); }
+.canaux b { font-weight: 600; font-size: .95rem; }
+.canaux small { font-size: .78rem; color: #cdbbd0; }
+
+.contact { background: radial-gradient(100% 120% at 10% 0%, #3b2347 0%, var(--nuit) 60%); }
+.citation { border: 1px solid rgba(184,151,90,.25); }
+
+@media (max-width: 1020px) { .produits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .produits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } .produit-info h3 { font-size: 1.12rem; } .produit-reserver { font-size: .76rem; padding: 10px 6px; letter-spacing: .04em; } }
+@media (prefers-reduced-motion: reduce) { .defile-piste, .anneau, .cabochon.reflet, .cabochon.reflet::after, .hero-pastille, .hero h1 em { animation: none !important; } .filet { transform: none; } }

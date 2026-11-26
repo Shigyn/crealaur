@@ -36,6 +36,32 @@
   zone.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) montrer(+b.getAttribute('data-i')); });
   montrer(0);
 
+  // Boutique : pieces uniques, reservation par WhatsApp (prix d'exemple pour l'apercu).
+  var B = [
+    ['bracelet', 'Bracelet Améthyste', 'perles 8 mm, fermoir doré', '32', 'photo-1743127671067-62af70aa67c2'],
+    ['bracelet', 'Bracelet Œil de tigre', 'perles 8 mm, élastique', '28', 'photo-1724500229258-b76308d42945'],
+    ['bracelet', 'Bracelet Obsidienne', 'perles 10 mm', '26', 'photo-1632670549675-952dca613fe6'],
+    ['bracelet', 'Duo Douceur', 'quartz rose et labradorite', '45', 'photo-1638768892257-8aec93a524e5'],
+    ['collier', 'Collier perles claires', 'pierre de lune, 45 cm', '38', 'photo-1648577773985-aaf649a0d43f'],
+    ['bracelet', 'Trio à superposer', 'trois bracelets assortis', '59', 'photo-1632670549453-7a3dfac254a2'],
+    ['bracelet', 'Bracelet fin Cristal de roche', 'perles 4 mm, chaîne dorée', '22', 'photo-1660911734586-15536cbd195f'],
+    ['collier', 'Sautoir Cornaline', 'perles 6 mm, 80 cm', '42', 'photo-1560847133-e6f64dc352ea']
+  ];
+  var listeB = $('[data-produits]');
+  listeB.innerHTML = B.map(function (b) {
+    var msg = 'Bonjour Laurence, je voudrais réserver le bijou « ' + b[1] + ' » (' + b[3] + ' €) vu sur votre site.';
+    return '<li class="produit revele" data-type="' + b[0] + '"><div class="produit-photo"><img src="' + u(b[4], 700) + '" alt="' + b[1] + '" loading="lazy"><span class="produit-unique">Pièce unique</span></div>' +
+      '<div class="produit-info"><h3>' + b[1] + '</h3><p>' + b[2] + '</p><p class="produit-prix">' + b[3] + ' €</p></div>' +
+      '<a class="produit-reserver" href="https://wa.me/33625408110?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Réserver ce bijou</a></li>';
+  }).join('');
+  $$('[data-filtre]').forEach(function (bt) {
+    bt.addEventListener('click', function () {
+      var f = bt.getAttribute('data-filtre');
+      $$('[data-filtre]').forEach(function (x) { x.setAttribute('aria-pressed', x === bt); });
+      $$('.produit', listeB).forEach(function (p) { p.hidden = f !== 'tout' && p.getAttribute('data-type') !== f; });
+    });
+  });
+
   // Liens SMS : bonne syntaxe selon le telephone.
   $$('[data-sms]').forEach(function (a) {
     var m = a.getAttribute('href').match(/body=(.*)$/);

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["LocalBusiness","JewelryStore"],"name":"CréaLaur","alternateName":"CréaLaur - Bijoux pierres naturelles","founder":{"@type":"Person","name":"Laurence Hardy"},"description":"Bijoux en pierres naturelles créés à la main, créations sur mesure et conseils personnalisés pour choisir sa pierre.","url":"https://shigyn.github.io/crealaur/","telephone":"+33625408110","priceRange":"€","address":{"@type":"PostalAddress","addressLocality":"Le Bény-Bocage, Souleuvre-en-Bocage","postalCode":"14350","addressRegion":"Normandie","addressCountry":"FR"},"areaServed":[{"@type":"AdministrativeArea","name":"Calvados"},{"@type":"AdministrativeArea","name":"Normandie"}],"sameAs":["https://www.facebook.com/laurence14350/"],"knowsAbout":["Bijoux en pierres naturelles","Bracelets en pierres","Lithothérapie","Améthyste","Quartz rose","Œil de tigre"]}
 </script>
@@ -33,7 +33,7 @@
   </a>
   <nav class="menu" data-menu aria-label="Menu">
     <a href="#pierres">Quelle pierre ?</a>
-    <a href="#creations">Créations</a>
+    <a href="#boutique">Boutique</a>
     <a href="#sur-mesure">Sur mesure</a>
     <a href="#laurence">Laurence</a>
     <a href="#contact">Contact</a>
@@ -50,14 +50,20 @@
       <p class="hero-chapo entree">Laurence crée chaque bijou à la main, et vous aide à trouver la pierre qui vous correspond, selon vos émotions et vos besoins du moment.</p>
       <div class="hero-actions entree">
         <a class="bouton bouton-plein" href="#pierres">Trouver ma pierre</a>
-        <a class="bouton bouton-ligne" href="#creations">Voir les créations</a>
+        <a class="bouton bouton-ligne" href="#boutique">Voir la boutique</a>
       </div>
     </div>
     <div class="hero-visuel entree">
-      <div class="cabochon"><img src="https://images.unsplash.com/photo-1743127671067-62af70aa67c2?w=1000&q=75&auto=format&fit=crop" alt="Bracelet en améthyste et pierres naturelles posé parmi des cristaux" fetchpriority="high"></div>
+      <div class="cabochon reflet"><img src="https://images.unsplash.com/photo-1743127671067-62af70aa67c2?w=1000&q=75&auto=format&fit=crop" alt="Bracelet en améthyste et pierres naturelles posé parmi des cristaux" fetchpriority="high"></div>
       <p class="hero-pastille"><b>Pièces uniques</b><span>faites main, une à une</span></p>
     </div>
   </section>
+
+
+  <div class="defile" aria-label="Les pierres travaillées par CréaLaur">
+    <div class="defile-piste"><span>Améthyste</span><i aria-hidden="true">✦</i><span>Quartz rose</span><i aria-hidden="true">✦</i><span>Œil de tigre</span><i aria-hidden="true">✦</i><span>Cornaline</span><i aria-hidden="true">✦</i><span>Obsidienne</span><i aria-hidden="true">✦</i><span>Cristal de roche</span><i aria-hidden="true">✦</i><span>Labradorite</span><i aria-hidden="true">✦</i><span>Pierre de lune</span><i aria-hidden="true">✦</i><span>Aventurine</span><i aria-hidden="true">✦</i><span>Lapis-lazuli</span><i aria-hidden="true">✦</i></div>
+    <div class="defile-piste" aria-hidden="true"><span>Améthyste</span><i aria-hidden="true">✦</i><span>Quartz rose</span><i aria-hidden="true">✦</i><span>Œil de tigre</span><i aria-hidden="true">✦</i><span>Cornaline</span><i aria-hidden="true">✦</i><span>Obsidienne</span><i aria-hidden="true">✦</i><span>Cristal de roche</span><i aria-hidden="true">✦</i><span>Labradorite</span><i aria-hidden="true">✦</i><span>Pierre de lune</span><i aria-hidden="true">✦</i><span>Aventurine</span><i aria-hidden="true">✦</i><span>Lapis-lazuli</span><i aria-hidden="true">✦</i></div>
+  </div>
 
   <ul class="valeurs" aria-label="L’approche de CréaLaur">
     <li class="revele"><b>Écoute et bienveillance</b><span>On prend le temps de parler de vous.</span></li>
@@ -70,11 +76,12 @@
     <div class="entete revele">
       <p class="sur-titre">Le guide des pierres</p>
       <h2>De quoi avez-vous besoin en ce moment ?</h2>
+      <p class="filet" aria-hidden="true"></p>
       <p>Choisissez ce qui vous parle : Laurence vous présente la pierre traditionnellement associée, et peut créer votre bijou avec.</p>
     </div>
     <div class="besoins" role="tablist" aria-label="Vos besoins" data-besoins></div>
     <article class="pierre-fiche revele" data-fiche aria-live="polite">
-      <div class="pierre-photo"><img data-fiche-img src="" alt=""></div>
+      <div class="pierre-photo"><span class="anneau" aria-hidden="true"></span><img data-fiche-img src="" alt=""></div>
       <div class="pierre-texte">
         <p class="pierre-besoin" data-fiche-besoin></p>
         <h3 data-fiche-nom></h3>
@@ -85,23 +92,20 @@
     <p class="pierres-note">Les propriétés des pierres relèvent de la tradition et du bien-être : elles ne remplacent pas un avis médical.</p>
   </section>
 
-  <section class="creations" id="creations">
+  <section class="boutique" id="boutique">
     <div class="entete revele">
-      <p class="sur-titre">Les créations</p>
-      <h2>Bracelets, colliers et pièces uniques</h2>
-      <p>Un bijou vous plaît ? Envoyez un message à Laurence : elle vous dit s’il est disponible, ou le refait à votre taille.</p>
+      <p class="sur-titre">La boutique</p>
+      <h2>Pièces prêtes à porter</h2>
+      <p class="filet" aria-hidden="true"></p>
+      <p>Chaque bijou existe en un seul exemplaire. Réservez-le par message : paiement en main propre, au salon ou par virement.</p>
     </div>
-    <ul class="galerie">
-      <li class="bijou bijou-haut revele"><img src="https://images.unsplash.com/photo-1632670549675-952dca613fe6?w=700&q=72&auto=format&fit=crop" alt="Bracelet en perles de pierres sombres" loading="lazy"><span><i>Bracelet obsidienne</i>perles de 8 mm</span></li>
-      <li class="bijou revele"><img src="https://images.unsplash.com/photo-1638768892257-8aec93a524e5?w=700&q=72&auto=format&fit=crop" alt="Bracelet en perles de pierres claires et grises" loading="lazy"><span><i>Bracelet douceur</i>pierres claires</span></li>
-      <li class="bijou revele"><img src="https://images.unsplash.com/photo-1724500229258-b76308d42945?w=700&q=72&auto=format&fit=crop" alt="Bracelet en œil de tigre porté au poignet" loading="lazy"><span><i>Bracelet œil de tigre</i>au poignet</span></li>
-      <li class="bijou bijou-large revele"><img src="https://images.unsplash.com/photo-1632670549453-7a3dfac254a2?w=1000&q=72&auto=format&fit=crop" alt="Bracelets en pierres naturelles sur une planche de bois" loading="lazy"><span><i>Bracelets à superposer</i>par deux ou par trois</span></li>
-      <li class="bijou revele"><img src="https://images.unsplash.com/photo-1648577773985-aaf649a0d43f?w=700&q=72&auto=format&fit=crop" alt="Collier de perles claires" loading="lazy"><span><i>Collier perles claires</i>longueur au choix</span></li>
-      <li class="bijou revele"><img src="https://images.unsplash.com/photo-1660911734586-15536cbd195f?w=700&q=72&auto=format&fit=crop" alt="Bracelets fins portés au poignet" loading="lazy"><span><i>Bracelets fins</i>à porter tous les jours</span></li>
-    </ul>
-    <div class="creations-action revele">
-      <a class="bouton bouton-plein" href="sms:+33625408110?&amp;body=Bonjour%20Laurence%2C%20j%E2%80%99ai%20vu%20vos%20cr%C3%A9ations%20sur%20votre%20site%20et%20je%20voudrais%20" data-sms>Écrire à Laurence</a>
+    <div class="filtres" role="group" aria-label="Filtrer la boutique">
+      <button type="button" data-filtre="tout" aria-pressed="true">Tout</button>
+      <button type="button" data-filtre="bracelet" aria-pressed="false">Bracelets</button>
+      <button type="button" data-filtre="collier" aria-pressed="false">Colliers</button>
     </div>
+    <ul class="produits" data-produits></ul>
+    <p class="boutique-note">Prix et pièces d’exemple pour l’aperçu : Laurence mettra ses propres créations.</p>
   </section>
 
   <section class="sur-mesure" id="sur-mesure">
@@ -109,13 +113,21 @@
     <div class="sm-texte revele">
       <p class="sur-titre sur-titre-clair">Sur mesure</p>
       <h2>Votre bijou, pensé avec vous</h2>
+      <p class="filet filet-clair" aria-hidden="true"></p>
       <ul class="services">
         <li><b>Bijou personnalisé</b><span>Vos pierres, vos couleurs, votre taille de poignet ou de cou.</span></li>
         <li><b>Conseils à domicile, sur rendez-vous</b><span>Laurence vous reçoit au Bény-Bocage pour choisir ensemble la pierre qui vous correspond.</span></li>
         <li><b>Réparation de vos bijoux</b><span>Un fil cassé, un fermoir à changer : on redonne vie à votre bijou.</span></li>
         <li><b>Idée cadeau</b><span>Un bijou choisi selon la personne à qui vous l’offrez.</span></li>
       </ul>
-      <a class="bouton bouton-clair" href="#contact">Prendre rendez-vous</a>
+      <p class="sm-intro">Racontez votre envie à Laurence par le moyen qui vous arrange :</p>
+      <ul class="canaux">
+        <li><a href="tel:+33625408110"><span class="canal-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span><b>Appeler</b><small>06 25 40 81 10</small></a></li>
+        <li><a href="https://wa.me/33625408110?text=Bonjour%20Laurence%2C%20je%20voudrais%20un%20bijou%20sur%20mesure%20%3A%20" target="_blank" rel="noopener"><span class="canal-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></span><b>WhatsApp</b><small>photos et idées</small></a></li>
+        <li><a href="sms:+33625408110" data-sms><span class="canal-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2zm3 6h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg></span><b>SMS</b><small>réponse rapide</small></a></li>
+        <li><a href="https://www.facebook.com/laurence14350/" target="_blank" rel="noopener"><span class="canal-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></span><b>Facebook</b><small>message privé</small></a></li>
+        <li><a href="#contact"><span class="canal-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 2v3M17 2v3M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span><b>Rendez-vous</b><small>conseil à domicile</small></a></li>
+      </ul>
     </div>
   </section>
 
@@ -158,6 +170,6 @@
 
 <a class="flottant" href="tel:+33625408110" aria-label="Appeler Laurence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
 
-<script src="app.js?v=1" defer></script>
+<script src="app.js?v=2" defer></script>
 </body>
 </html>

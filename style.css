@@ -267,3 +267,102 @@ p { margin: 0; }
 @media (max-width: 1020px) { .produits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .produits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; } .produit-info h3 { font-size: 1.12rem; } .produit-reserver { font-size: .76rem; padding: 10px 6px; letter-spacing: .04em; } }
 @media (prefers-reduced-motion: reduce) { .defile-piste, .anneau, .cabochon.reflet, .cabochon.reflet::after, .hero-pastille, .hero h1 em { animation: none !important; } .filet { transform: none; } }
+
+/* ===== V3 : pages interieures (multipage) ===== */
+.menu a[aria-current="page"] { color: var(--amethyste); border-bottom-color: var(--or); }
+.ariane { max-width: 1240px; margin: 0 auto; padding: 18px var(--bord) 0; display: flex; flex-wrap: wrap; gap: 8px; font-size: .82rem; color: var(--gris); }
+.ariane a { color: var(--gris); text-decoration: none; }
+.ariane a:hover { color: var(--amethyste); }
+.ariane a::after { content: "›"; margin-left: 8px; color: var(--or); }
+.ariane span { color: var(--amethyste); }
+.page-entete { max-width: 820px; margin: 0 auto; padding: clamp(36px, 6vw, 80px) var(--bord) clamp(8px, 2vw, 20px); text-align: center; }
+.page-entete h1 { font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4rem); color: var(--amethyste); }
+.page-entete > p:not(.sur-titre) { margin-top: 18px; color: var(--gris); font-size: 1.08rem; }
+.lien-doux { color: var(--amethyste); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--or); padding-bottom: 2px; }
+.lien-doux:hover { color: var(--or); }
+.lien-clair { display: inline-block; margin-top: 22px; color: var(--or-clair); text-decoration: none; border-bottom: 1px solid rgba(227,207,162,.5); padding-bottom: 2px; }
+.pierre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.voir-tout { text-align: center; margin: -40px 0 clamp(64px, 9vw, 110px); }
+.produit-pierre { display: inline-block; margin-top: 8px; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: var(--amethyste-2); text-decoration: none; border-bottom: 1px solid rgba(184,151,90,.5); }
+.encart-mesure { max-width: 900px; margin: 0 auto clamp(64px, 9vw, 110px); padding: clamp(28px, 4vw, 48px); text-align: center; border-radius: 28px; background: linear-gradient(140deg, var(--quartz-2), #f3e9f1); border: 1px solid rgba(184,151,90,.3); }
+.encart-mesure h2 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); }
+.encart-mesure p { margin: 12px auto 24px; color: var(--gris); max-width: 34em; }
+
+/* Grille des pierres */
+.toutes-pierres { padding: clamp(56px, 8vw, 100px) var(--bord); max-width: 1240px; margin: 0 auto; }
+.grille-pierres { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.grille-pierres a { display: flex; flex-direction: column; height: 100%; padding: 22px; border-radius: 22px; background: var(--carte); border: 1px solid var(--trait); text-decoration: none; transition: transform .35s, border-color .35s, box-shadow .35s; }
+.grille-pierres a:hover { transform: translateY(-4px); border-color: var(--or); box-shadow: 0 24px 40px -28px rgba(36,21,44,.45); }
+.gp-photo { width: 110px; height: 110px; border-radius: 50%; overflow: hidden; margin-bottom: 16px; box-shadow: 0 0 0 6px var(--quartz-2), 0 0 0 7px rgba(184,151,90,.45); }
+.gp-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.grille-pierres a:hover .gp-photo img { transform: scale(1.1) rotate(4deg); }
+.gp-besoin { font-size: .74rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--or); }
+.grille-pierres h2 { font-size: 1.9rem; color: var(--amethyste); margin: 4px 0 8px; }
+.grille-pierres p { color: var(--gris); font-size: .96rem; }
+.gp-lien { margin-top: auto; padding-top: 14px; color: var(--amethyste); font-weight: 500; }
+.gp-lien::after { content: " →"; color: var(--or); }
+
+/* Fiche d'une pierre */
+.fiche-pierre { max-width: 1160px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--bord) clamp(48px, 7vw, 90px); }
+.fp-entete { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.fp-entete h1 { font-size: clamp(3rem, 2rem + 4vw, 5.2rem); color: var(--amethyste); }
+.filet-gauche { margin-left: 0; background: linear-gradient(90deg, var(--or), transparent); }
+.fp-intro { margin: 20px 0 28px; font-size: 1.12rem; color: var(--gris); max-width: 34em; }
+.fp-photo { max-width: 380px; width: 100%; aspect-ratio: 1; margin: 0 auto; }
+.fp-photo img { width: 100%; height: 100%; object-fit: cover; }
+.fp-corps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: clamp(40px, 6vw, 72px); }
+.fp-corps section { padding: clamp(22px, 3vw, 32px); border-radius: 22px; background: var(--carte); border: 1px solid var(--trait); }
+.fp-corps h2 { font-size: 1.7rem; margin-bottom: 12px; }
+.fp-corps p { color: var(--gris); }
+.liste-or { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.liste-or li { position: relative; padding-left: 22px; color: var(--gris); }
+.liste-or li::before { content: "✦"; position: absolute; left: 0; top: 0; color: var(--or); font-size: .8rem; }
+.accords { display: flex; flex-wrap: wrap; gap: 10px; }
+.accords a { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(184,151,90,.5); color: var(--amethyste); text-decoration: none; transition: background .3s, color .3s; }
+.accords a:hover { background: var(--nuit); color: var(--or-clair); }
+
+/* Sur mesure : etapes + FAQ */
+.etapes-sm, .faq { padding: clamp(64px, 9vw, 110px) var(--bord) 0; max-width: 1100px; margin: 0 auto; }
+.faq { padding-bottom: clamp(64px, 9vw, 110px); }
+.etapes-liste { list-style: none; margin: 0; padding: 0; counter-reset: e; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.etapes-liste li { counter-increment: e; display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 22px; background: var(--carte); border: 1px solid var(--trait); }
+.etapes-liste li::before { content: counter(e); font: italic 600 2.4rem/1 var(--affiche); color: var(--or); }
+.etapes-liste b { font-size: 1.05rem; }
+.etapes-liste span { color: var(--gris); font-size: .95rem; }
+.faq-liste { display: grid; gap: 12px; }
+.faq details { border-radius: 18px; background: var(--carte); border: 1px solid var(--trait); padding: 4px 22px; transition: border-color .3s; }
+.faq details[open] { border-color: rgba(184,151,90,.6); }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; position: relative; font-weight: 500; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font: 400 1.6rem/1 var(--affiche); color: var(--or); transition: transform .3s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { color: var(--gris); padding-bottom: 18px; }
+
+/* Laurence + contact en page */
+.laurence-page { padding-top: clamp(24px, 4vw, 48px); }
+.laurence-page .laurence-texte > p { margin-top: 16px; color: var(--gris); max-width: 36em; }
+.laurence-page .hero-actions { margin-top: 28px; }
+.contact-page { min-height: 60vh; align-items: center; }
+.contact-page h1 { font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.4rem); color: #fff; }
+.contact-page .canaux { margin-top: 26px; }
+
+/* Pied de page en colonnes */
+.pied { text-align: left; display: block; padding: 56px var(--bord) 100px; }
+.pied-grille { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
+.pied-grille p { margin-top: 8px; }
+.pied-grille a { color: #e8dbe9; text-decoration: none; }
+.pied-grille a:hover { color: var(--or-clair); }
+.pied-titre { font-size: .76rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--or); }
+.pied-grille ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.pied-petit { max-width: 1240px; margin: 36px auto 0; padding-top: 20px; border-top: 1px solid rgba(227,207,162,.15); }
+
+@media (max-width: 960px) { .grille-pierres { grid-template-columns: repeat(2, minmax(0, 1fr)); } .etapes-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .fp-entete, .fp-corps { grid-template-columns: minmax(0, 1fr); }
+  .fp-texte { text-align: center; }
+  .filet-gauche { margin-left: auto; }
+  .fp-intro { margin-left: auto; margin-right: auto; }
+  .pied-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pied-grille > div:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .grille-pierres, .etapes-liste { grid-template-columns: minmax(0, 1fr); } .voir-tout { margin-top: -20px; } }

@@ -1,0 +1,189 @@
+/* CreaLaur — apercu LocWeb. Teintes de pierres : amethyste, quartz rose, labradorite ; signature : le guide des pierres. */
+:root {
+  --fond: #f6f3f5;
+  --carte: #fffdfd;
+  --amethyste: #4a2c5a;
+  --amethyste-2: #6d4a82;
+  --quartz: #ecd3d2;
+  --quartz-2: #f6e7e5;
+  --labradorite: #55687a;
+  --encre: #261f2a;
+  --gris: #6a6070;
+  --trait: #e2dbe2;
+  --affiche: 'Cormorant', Garamond, Georgia, serif;
+  --texte: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bord: clamp(16px, 4.5vw, 64px);
+  --rayon: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--encre); font-family: var(--texte); font-size: 1.0625rem; line-height: 1.65; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; font-family: var(--affiche); font-weight: 600; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.3rem); color: var(--amethyste); }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--amethyste-2); outline-offset: 3px; }
+
+.apercu-bandeau { background: var(--amethyste); color: var(--quartz-2); text-align: center; font-size: .8rem; font-weight: 500; padding: 6px 12px; }
+.sur-titre { font-size: .78rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--labradorite); margin-bottom: 14px; }
+.sur-titre-clair { color: var(--quartz); }
+
+.bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 26px; border-radius: 999px; font: 500 .98rem/1.2 var(--texte); text-decoration: none; letter-spacing: .02em; border: 1.5px solid transparent; transition: background .2s, color .2s, border-color .2s, transform .2s; cursor: pointer; text-align: center; }
+.bouton:active { transform: translateY(1px); }
+.bouton-plein { background: var(--amethyste); color: #fff; }
+.bouton-plein:hover { background: var(--amethyste-2); }
+.bouton-ligne { border-color: var(--amethyste); color: var(--amethyste); }
+.bouton-ligne:hover { background: var(--amethyste); color: #fff; }
+.bouton-clair { background: var(--quartz-2); color: var(--amethyste); }
+.bouton-clair:hover { background: #fff; }
+.bouton-ligne-clair { border-color: rgba(246,231,229,.55); color: var(--quartz-2); }
+.bouton-ligne-clair:hover { border-color: var(--quartz-2); background: rgba(246,231,229,.08); }
+
+/* En-tete */
+.tete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 24px; padding: 12px var(--bord); background: rgba(246,243,245,.93); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .25s; }
+.tete.colle { border-bottom-color: var(--trait); }
+.marque { display: flex; flex-direction: column; text-decoration: none; margin-right: auto; line-height: 1.05; }
+.marque-nom { font: italic 600 1.75rem/1 var(--affiche); color: var(--amethyste); }
+.marque small { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); margin-top: 3px; }
+.menu { display: flex; gap: 26px; }
+.menu a { text-decoration: none; font-size: .95rem; color: var(--gris); padding: 6px 0; border-bottom: 1.5px solid transparent; }
+.menu a:hover { color: var(--amethyste); border-bottom-color: var(--quartz); }
+.tete-rdv { min-height: 42px; padding: 9px 20px; font-size: .92rem; }
+.burger { display: none; width: 44px; height: 44px; border: 1.5px solid var(--trait); border-radius: 50%; background: transparent; cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.burger span { width: 18px; height: 2px; background: var(--amethyste); transition: transform .25s; }
+.burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 90px); align-items: center; padding: clamp(40px, 7vw, 100px) var(--bord) clamp(48px, 7vw, 90px); max-width: 1320px; margin: 0 auto; }
+.hero h1 { font-size: clamp(2.9rem, 1.7rem + 4.6vw, 5.6rem); color: var(--amethyste); letter-spacing: -.01em; }
+.hero h1 em { font-weight: 500; color: var(--amethyste-2); }
+.hero-chapo { margin-top: 24px; max-width: 31em; font-size: clamp(1.04rem, 1rem + .3vw, 1.2rem); color: var(--gris); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero-visuel { position: relative; }
+.cabochon { border-radius: 50% / 44%; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 0 0 10px var(--carte), 0 0 0 11px var(--trait), 0 40px 70px -40px rgba(74,44,90,.55); }
+.cabochon img { width: 100%; height: 100%; object-fit: cover; }
+.hero-pastille { position: absolute; left: -4%; bottom: 10%; display: flex; flex-direction: column; background: var(--carte); padding: 14px 20px; border-radius: 999px; box-shadow: 0 12px 30px -14px rgba(74,44,90,.45); line-height: 1.25; }
+.hero-pastille b { font: italic 600 1.25rem/1.1 var(--affiche); color: var(--amethyste); }
+.hero-pastille span { font-size: .82rem; color: var(--gris); }
+.entree { animation: monte .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-texte .entree:nth-child(2) { animation-delay: .08s; }
+.hero-texte .entree:nth-child(3) { animation-delay: .16s; }
+.hero-texte .entree:nth-child(4) { animation-delay: .24s; }
+.hero-visuel.entree { animation-delay: .2s; }
+@keyframes monte { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Valeurs */
+.valeurs { list-style: none; margin: 0 auto; padding: 0 var(--bord) clamp(56px, 8vw, 100px); max-width: 1320px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.valeurs li { display: flex; flex-direction: column; gap: 4px; padding: 6px 22px; border-left: 1px solid var(--trait); }
+.valeurs li:first-child { border-left: 0; padding-left: 0; }
+.valeurs b { font: 600 1.3rem/1.2 var(--affiche); color: var(--amethyste); }
+.valeurs span { font-size: .92rem; color: var(--gris); }
+
+/* Guide des pierres */
+.pierres { background: var(--carte); border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); padding: clamp(64px, 9vw, 120px) var(--bord); }
+.entete { max-width: 680px; margin: 0 auto 36px; text-align: center; }
+.entete > p:not(.sur-titre) { margin-top: 14px; color: var(--gris); }
+.besoins { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 980px; margin: 0 auto 36px; }
+.besoins button { display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; min-height: 50px; border-radius: 999px; border: 1.5px solid var(--trait); background: var(--fond); font: 500 1rem var(--texte); color: var(--encre); cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.besoins button:hover { border-color: var(--amethyste-2); }
+.besoins button[aria-selected="true"] { background: var(--amethyste); border-color: var(--amethyste); color: #fff; }
+.besoin-pastille { width: 38px; height: 38px; border-radius: 50%; overflow: hidden; flex: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.besoin-pastille img { width: 100%; height: 100%; object-fit: cover; }
+.pierre-fiche { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 56px); align-items: center; background: var(--quartz-2); border-radius: 28px; padding: clamp(18px, 3vw, 28px); }
+.pierre-photo { aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 8px var(--carte); }
+.pierre-photo img { width: 100%; height: 100%; object-fit: cover; animation: apparait .5s ease both; }
+@keyframes apparait { from { opacity: .3; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.pierre-besoin { font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--labradorite); }
+.pierre-texte h3 { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.2rem); color: var(--amethyste); margin: 6px 0 14px; }
+.pierre-texte > p:not(.pierre-besoin) { color: var(--gris); margin-bottom: 24px; max-width: 30em; }
+.pierres-note { text-align: center; font-size: .82rem; color: var(--gris); margin-top: 24px; }
+
+/* Creations */
+.creations { padding: clamp(64px, 9vw, 120px) var(--bord); max-width: 1320px; margin: 0 auto; }
+.galerie { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 250px; grid-auto-flow: dense; gap: 14px; }
+.bijou { position: relative; overflow: hidden; border-radius: var(--rayon); background: var(--quartz-2); }
+.bijou-haut { grid-row: span 2; }
+.bijou-large { grid-column: span 2; }
+.bijou img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.bijou:hover img { transform: scale(1.04); }
+.bijou span { position: absolute; left: 12px; bottom: 12px; display: flex; flex-direction: column; padding: 8px 14px; border-radius: 12px; background: rgba(255,253,253,.9); backdrop-filter: blur(4px); font-size: .8rem; color: var(--gris); line-height: 1.3; max-width: calc(100% - 24px); }
+.bijou span i { font: italic 600 1.1rem/1.2 var(--affiche); color: var(--amethyste); }
+.creations-action { text-align: center; margin-top: 36px; }
+
+/* Sur mesure */
+.sur-mesure { background: var(--amethyste); color: var(--quartz-2); padding: clamp(64px, 9vw, 120px) var(--bord); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 90px); align-items: center; }
+.sm-photo { margin: 0; }
+.sm-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 200px 200px var(--rayon) var(--rayon); }
+.sur-mesure h2 { color: #fff; }
+.services { list-style: none; margin: 26px 0 32px; padding: 0; display: grid; }
+.services li { display: flex; flex-direction: column; padding: 16px 0; border-bottom: 1px solid rgba(246,231,229,.18); }
+.services b { font-weight: 600; color: #fff; }
+.services span { color: #dcc9dc; font-size: .96rem; }
+
+/* Laurence */
+.laurence { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 90px); align-items: center; padding: clamp(64px, 9vw, 120px) var(--bord); max-width: 1240px; margin: 0 auto; }
+.laurence-texte > p:not(.sur-titre) { margin-top: 18px; color: var(--gris); max-width: 34em; }
+.citation { margin: 0; padding: 36px; border-radius: 28px; background: var(--quartz-2); }
+.citation p { font: italic 500 clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem)/1.2 var(--affiche); color: var(--amethyste); }
+.citation footer { margin-top: 16px; font-size: .88rem; color: var(--gris); }
+
+/* Contact */
+.contact { background: #2f1d39; color: var(--quartz-2); padding: clamp(64px, 9vw, 110px) var(--bord); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }
+.contact h2 { color: #fff; }
+.contact-texte > p:not(.sur-titre) { margin-top: 16px; color: #d7c6d8; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.contact-infos { margin: 0; display: grid; gap: 22px; align-content: center; }
+.contact-infos dt { font-size: .76rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--quartz); margin-bottom: 4px; }
+.contact-infos dd { margin: 0; color: #efe4ef; }
+.contact-infos a { color: #fff; }
+
+.pied { background: #23152b; color: #b9a8bb; text-align: center; padding: 44px var(--bord) 100px; display: grid; gap: 8px; font-size: .92rem; }
+.pied-marque { font: italic 600 1.8rem/1 var(--affiche); color: var(--quartz-2); }
+.pied-petit { font-size: .8rem; opacity: .7; }
+
+.flottant { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--amethyste); box-shadow: 0 8px 22px rgba(38,31,42,.35); transition: transform .2s; }
+.flottant svg { width: 26px; height: 26px; fill: #fff; }
+.flottant:hover { transform: scale(1.06); }
+
+.js .revele { opacity: 0; transform: translateY(20px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.js .revele.vu { opacity: 1; transform: none; }
+
+@media (max-width: 1020px) {
+  .menu { position: fixed; left: 0; right: 0; top: var(--haut-tete, 70px); flex-direction: column; gap: 0; background: var(--fond); padding: 8px var(--bord) 20px; border-bottom: 1px solid var(--trait); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; }
+  .menu.ouvert { opacity: 1; visibility: visible; transform: none; }
+  .menu a { padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--trait); }
+  .burger { display: flex; }
+  .valeurs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 0; }
+  .valeurs li:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 860px) {
+  .hero, .sur-mesure, .laurence, .contact, .pierre-fiche { grid-template-columns: minmax(0, 1fr); }
+  .hero-visuel { max-width: 440px; width: 100%; margin: 0 auto; }
+  .hero-pastille { left: 0; }
+  .pierre-photo { max-width: 300px; width: 100%; margin: 0 auto; }
+  .pierre-texte { text-align: center; }
+  .pierre-texte > p:not(.pierre-besoin) { margin-left: auto; margin-right: auto; }
+  .galerie { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 190px; gap: 10px; }
+  .sm-photo { max-width: 440px; }
+}
+@media (max-width: 600px) {
+  .tete { gap: 10px; }
+  .tete-rdv { display: none; }
+  .hero-actions .bouton, .contact-actions .bouton { flex: 1 1 100%; }
+  .valeurs { grid-template-columns: minmax(0, 1fr); }
+  .valeurs li { border-left: 0; padding-left: 0; }
+  .galerie { grid-auto-rows: 160px; }
+  .bijou span { left: 8px; bottom: 8px; padding: 6px 10px; font-size: .74rem; }
+  .bijou span i { font-size: 1rem; }
+  .besoins button { padding-right: 14px; font-size: .95rem; }
+  .pierre-fiche { border-radius: 22px; }
+  .pierre-fiche .bouton { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .revele { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

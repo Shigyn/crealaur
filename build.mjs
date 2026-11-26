@@ -107,9 +107,9 @@ function carteProduit(p, r) {
       </li>`;
 }
 
-function page({ chemin, titre, description, h1Cache, contenu, jsonld = [], fil = [] }) {
+function page({ chemin, titre, description, h1Cache, contenu, jsonld = [], fil = [], racine }) {
   const prof = chemin.split('/').filter(Boolean).length;
-  const r = '../'.repeat(prof);
+  const r = racine ?? '../'.repeat(prof);
   const url = SITE + chemin;
   const actif = (c) => (c === '' ? chemin === '' : chemin.startsWith(c));
   const ariane = fil.length ? {
@@ -454,6 +454,8 @@ for (const p of PAGES) {
   mkdirSync(dirname(f), { recursive: true });
   writeFileSync(f, page(p));
 }
+writeFileSync(join(ICI, '404.html'), page({ chemin: '', racine: '/crealaur/', titre: 'Page introuvable | CréaLaur', description: 'Cette page n’existe pas ou a changé d’adresse.', contenu: (r) => '  <header class="page-entete"><p class="sur-titre">Erreur 404</p><h1>Cette page n’existe pas</h1><p>Le lien est peut-être ancien, ou la page a changé d’adresse.</p><p><a class="bouton bouton-plein" href="' + r + '">Revenir à l’accueil</a></p></header>' }).replace('<link rel="canonical" href="' + SITE + '">
+', ''));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${PAGES.map((p) => `  <url><loc>${SITE}${p.chemin}</loc><changefreq>monthly</changefreq><priority>${p.chemin === '' ? '1.0' : p.chemin.split('/').length > 2 ? '0.6' : '0.8'}</priority></url>`).join('\n')}
